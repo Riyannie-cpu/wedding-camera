@@ -1,0 +1,160 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.camera-section {
+  position: relative;
+  width: 100%;
+  min-height: 650px;
+  background-color: #315775;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* PHOTO CONTAINER */
+.polaroids {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* POLAROID FRAMES */
+.polaroid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(85px, 22vw, 125px);
+  aspect-ratio: 3 / 4;
+  padding: 7px 7px 24px;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+
+  transition:
+    transform 900ms ease,
+    opacity 500ms ease;
+}
+
+/* ACTUAL PHOTOS */
+.polaroid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* SIX FAN POSITIONS */
+.polaroid:nth-child(1) {
+  --x: -125px;
+  --y: -135px;
+  --r: -25deg;
+}
+
+.polaroid:nth-child(2) {
+  --x: -65px;
+  --y: -195px;
+  --r: -15deg;
+}
+
+.polaroid:nth-child(3) {
+  --x: 65px;
+  --y: -195px;
+  --r: 15deg;
+}
+
+.polaroid:nth-child(4) {
+  --x: 125px;
+  --y: -135px;
+  --r: 25deg;
+}
+
+.polaroid:nth-child(5) {
+  --x: -95px;
+  --y: 135px;
+  --r: -15deg;
+}
+
+.polaroid:nth-child(6) {
+  --x: 95px;
+  --y: 135px;
+  --r: 15deg;
+}
+
+/* REVEAL ALL PHOTOS */
+.camera-section.open .polaroid {
+  opacity: 1;
+
+  transform:
+    translate(-50%, -50%)
+    translate(var(--x), var(--y))
+    rotate(var(--r))
+    scale(1);
+}
+
+/* CAMERA STAYS IN FRONT */
+.camera {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+
+  border: none;
+  background: transparent;
+  font-size: clamp(130px, 38vw, 220px);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 480px) {
+  .camera-section {
+    min-height: 600px;
+  }
+
+  .polaroid {
+    width: 85px;
+  }
+
+  .polaroid:nth-child(1) {
+    --x: -90px;
+    --y: -125px;
+  }
+
+  .polaroid:nth-child(2) {
+    --x: -45px;
+    --y: -170px;
+  }
+
+  .polaroid:nth-child(3) {
+    --x: 45px;
+    --y: -170px;
+  }
+
+  .polaroid:nth-child(4) {
+    --x: 90px;
+    --y: -125px;
+  }
+
+  .polaroid:nth-child(5) {
+    --x: -75px;
+    --y: 125px;
+  }
+
+  .polaroid:nth-child(6) {
+    --x: 75px;
+    --y: 125px;
+  }
+}
